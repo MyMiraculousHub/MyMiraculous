@@ -1,82 +1,13 @@
 [
-  {
-    "n": 1,
-    "title": "Stormy Weather",
-    "quality": "Up to 360p",
-    "provider": "Vimeo",
-    "id": "1241738677?h=ad1e5f542d",
-    "description": "Aurore Beauréal enters a television contest to become the next weather girl for the KIDZ+ channel. After a public defeat, her anger draws Hawk Moth’s attention, and she becomes Stormy Weather, a villain who can control the weather."
-  },
-  {
-    "n": 2,
-    "title": "The Bubbler",
-    "quality": "Up to 1080p",
-    "provider": "Vimeo",
-    "id": "1241750236?h=cb0f0caee9",
-    "description": "Adrien’s best friend, Nino, is akumatized by Hawk Moth after Adrien’s strict father, Gabriel Agreste, forbids an Adrien birthday party."
-  },
-  {
-    "n": 3,
-    "title": "The Pharaoh",
-    "quality": "",
-    "provider": "Vimeo",
-    "id": "1241902054?h=ec43ccc831",
-    "description": "In Season 1, young Egyptologist Jalil Kubdel, Alix’s brother, tries to prove that an ancient ritual can bring Princess Nefertiti back to life."
-  },
-  {
-    "n": 4,
-    "title": "Lady Wi-Fi",
-    "quality": "",
-    "provider": "Wistia",
-    "id": "ja8xf2eyt3",
-    "description": "Alya Césaire is unfairly suspended from school after taking photos inside Chloé Bourgeois’s locker. Convinced that Chloé is Ladybug, Alya is akumatized by Hawk Moth into Lady Wi-Fi."
-  },
-  {
-    "n": 5,
-    "title": "Timebreaker",
-    "quality": "",
-    "provider": "Wistia",
-    "id": "brdi5ois1d",
-    "description": "After Alix’s watch is accidentally smashed, she is akumatized into Timebreaker. Her rollerblades let her travel through time, and Ladybug must work with her past self to restore the timeline."
-  },
-  {
-    "n": 6,
-    "title": "Mr. Pigeon",
-    "quality": "",
-    "provider": "Vimeo",
-    "id": "1241918463?h=74a7c80bce",
-    "description": "Mr. Ramier is akumatized after park keepers and officers ban him from feeding pigeons. He traps Ladybug and Cat Noir in a giant bird cage, but the heroes find a way to stop him."
-  },
-  {
-    "n": 7,
-    "title": "The Evillustrator",
-    "quality": "",
-    "provider": "Vimeo",
-    "id": "1242050709?h=27572864cb",
-    "description": "Nathaniel gains the ability to bring his drawings to life. As the Evillustrator, he seeks revenge on Chloé while trying to impress Marinette."
-  },
-  {
-    "n": 8,
-    "title": "Rogercop",
-    "quality": "",
-    "provider": "Wistia",
-    "id": "6baqxr48zq",
-    "description": "After Officer Roger is fired for refusing to search Marinette’s bag without a warrant, Hawk Moth akumatizes him into Rogercop, an enforcer obsessed with law and order."
-  },
-  {
-    "n": 9,
-    "title": "Copycat",
-    "quality": "",
-    "provider": "Native",
-    "id": "",
-    "description": "Théo becomes Copycat and tries to ruin Cat Noir’s reputation by stealing the Mona Lisa and impersonating the hero. Ladybug exposes the impostor and helps restore the painting."
-  },
-  {
-    "n": 10,
-    "title": "Dark Cupid",
-    "quality": "",
-    "provider": "Native",
-    "id": "",
-    "description": "Kim becomes Dark Cupid after Chloé rejects and humiliates him. His arrows turn love and friendship into hatred, and Ladybug and Cat Noir must stop him."
-  }
+  {"n":1,"title":"Stormy Weather","provider":"Vimeo","id":"1241738677?h=ad1e5f542d"},
+  {"n":2,"title":"The Bubbler","provider":"Vimeo","id":"1241750236?h=cb0f0caee9"},
+  {"n":3,"title":"The Pharaoh","provider":"Vimeo","id":"1241902054?h=ec43ccc831"},
+  {"n":4,"title":"Lady Wi-Fi","provider":"Wistia","id":"ja8xf2eyt3"},
+  {"n":5,"title":"Timebreaker","provider":"Wistia","id":"brdi5ois1d"},
+  {"n":6,"title":"Mr. Pigeon","provider":"Vimeo","id":"1241918463?h=74a7c80bce"},
+  {"n":7,"title":"The Evillustrator","provider":"Vimeo","id":"1242050709?h=27572864cb"},
+  {"n":8,"title":"Rogercop","provider":"Wistia","id":"6baqxr48zq"},
+  {"n":9,"title":"Copycat","provider":"Native"},
+  {"n":10,"title":"Dark Cupid","provider":"Native"},
+  {"n":11,"title":"Horrificator","provider":"Native","thumbnail":"https://raw.githubusercontent.com/MyMiraculousHub/MyMiraculousMediaServer/refs/heads/main/Pictures/Season%201%20-%20Episode%2011_Thumbnail_LQ.JPG"}
 ]

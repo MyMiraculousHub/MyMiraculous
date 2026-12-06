@@ -1,23 +1,29 @@
-# MyMiraculous — Apple TV-inspired GitHub Pages site
+# MyMiraculous — Apple TV-inspired GitHub Pages site (Update 2)
 
-This is a newly designed, standalone static website based on the HTML export you supplied. It is not an embed of Google Sites.
+A standalone static redesign of MyMiraculous. It uses the supplied Google Sites material as a content reference and does not embed Google Sites itself.
 
-## Publish on GitHub Pages
-1. Extract this ZIP.
-2. Upload the contents of this folder (including `index.html`, `styles.css`, `app.js`, `episodes.json`, and `assets/`) to the root of your GitHub repository.
+## Publish
+1. Extract the ZIP.
+2. Upload the contents of this folder to the root of your GitHub repository.
 3. In GitHub, open **Settings → Pages** and publish from your main branch and root folder.
 
-## Included
-- Apple TV-inspired dark interface, responsive on phones and desktops.
-- Season 1 episodes 1–10, with the episode titles and descriptions from your supplied export.
-- Episodes 1–3 and 6–7 retain Vimeo player embeds. Episodes 4, 5 and 8 retain Wistia player embeds. Provider caption controls remain inside those native players; availability depends on the provider/video caption settings.
-- Episode 9 retains its original external MP4 and English VTT subtitle track.
-- Episode 10 retains both original server URLs, the English VTT track, and the server/caption controls.
-- Specials, Movies, Music and Credits sections are included.
-- Dark Cupid Early Access/BETA is not included; the official Dark Cupid episode is Episode 10.
+## Update 2 changes
+- Episodes is the main collection tab, with internal **Season 1** and **Specials** sections.
+- Season 1 now includes Episodes 1–11. Episode 11, **Horrificator**, uses its supplied thumbnail, MP4 source, and English WebVTT captions in a dedicated responsive player page (`horrificator-player.html`).
+- **Miraculous World: New York – United Heroez** is listed under Episodes → Specials, using the supplied thumbnail, description and TeraBox share link. The share URL opens TeraBox in a new tab; it is not a direct video-stream URL, so it is not presented as an embedded player.
+- The home page uses both supplied banner images instead of the old `hero.jpg` banner.
+- Music now has an internal **Miraculous Intro Theme** section, with separate season entries for Seasons 1–3 and Seasons 4, 5, 6 and 7. Each entry uses the supplied audio/video, album artwork and LRC lyric source. Season 7 includes Audio / Music video and LQ / HQ cover choices.
+- The music title is **Miraculous Intro Theme**.
+- The site remains a lightweight static project. Video and audio media are externally hosted and are not bundled in this ZIP.
 
-## Adding future seasons
-Add new episode entries to `EPISODES` in `app.js`, then add the corresponding player type and page content. Keep video files on Vimeo, Wistia, or another external host rather than storing them in this GitHub Pages repository.
+## Existing Season 1 players
+- Episodes 1–3, 6–7: Vimeo embeds.
+- Episodes 4, 5 and 8: Wistia embeds.
+- Episode 9: existing MP4 and English VTT track.
+- Episode 10: existing two video server URLs and English VTT track.
+- Episode 11: supplied MP4 and English VTT track.
 
 ## Notes
-The source export's Special Season, Untitled page and Miraculous World page did not contain substantive content/player embeds. The redesigned pages leave room for those future additions rather than inventing missing details.
+- Vimeo/Wistia caption availability is controlled by each hosted video and the provider player settings.
+- The TeraBox link is a share page, not a direct media URL; the Watch button opens that page.
+- The ZIP contains the website code and small local assets only. External media is loaded when the site is visited.
