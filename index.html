@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>MyMiraculous</title>
+<style>
+:root{--bg:#000;--card:#1c1c1e;--txt:#f5f5f7;--sub:#98989d;--acc:#fff;--accTxt:#000;--r:16px}
+[data-theme=glass]{--bg:#0b1020;--card:rgba(255,255,255,.1);--acc:#8ab4ff;--accTxt:#001}
+[data-theme=disney]{--bg:#0c1a4a;--card:#16286b;--acc:#4fd1ff;--accTxt:#001}
+[data-theme=netflix]{--bg:#141414;--card:#2a2a2a;--acc:#e50914;--accTxt:#fff}
+[data-theme=youtube]{--bg:#0f0f0f;--card:#272727;--acc:#ff0033;--accTxt:#fff}
+[data-theme=miraculous]{--bg:#1a0510;--card:#3a0f26;--acc:#ff3b6b;--accTxt:#fff}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;background:var(--bg);color:var(--txt);font:15px -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;padding-bottom:84px;padding-top:env(safe-area-inset-top)}
+.card,nav,.bar{background:var(--card)}
+[data-theme=glass] .card,[data-theme=glass] nav{backdrop-filter:blur(20px);border:1px solid rgba(255,255,255,.15)}
+.lite *{backdrop-filter:none!important;transition:none!important;animation:none!important;box-shadow:none!important}
+nav{position:fixed;bottom:0;left:0;right:0;display:flex;justify-content:space-around;padding:8px 4px calc(8px + env(safe-area-inset-bottom));z-index:20}
+nav button{background:none;border:0;color:var(--sub);font:600 12px inherit;padding:8px 10px;cursor:pointer}
+nav button.on{color:var(--acc)}
+main{max-width:960px;margin:0 auto;padding:16px}
+h1{font-size:28px;margin:8px 0 14px}h2{font-size:18px;margin:20px 0 10px}
+.hero{border-radius:var(--r);min-height:200px;background:#222 center/cover;display:flex;align-items:flex-end;padding:20px;margin-bottom:16px}
+.hero h1{text-shadow:0 2px 12px #000;margin:0}
+.btn{background:var(--acc);color:var(--accTxt);border:0;border-radius:999px;padding:10px 18px;font-weight:700;cursor:pointer}
+.btn.g{background:var(--card);color:var(--txt)}
+.seg{display:flex;gap:8px;margin-bottom:14px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:14px}
+.card{border-radius:var(--r);overflow:hidden;cursor:pointer}
+.th{aspect-ratio:16/9;background:linear-gradient(135deg,#ff3b6b,#2a7);background-size:cover;background-position:center}
+.card .t{padding:10px 12px}.card small{color:var(--sub)}
+#pv{position:fixed;inset:0;background:var(--bg);z-index:30;overflow:auto;display:none;padding:12px}
+#pv.on{display:block}
+.pl{position:relative;background:#000;border-radius:12px;overflow:hidden;max-width:960px;margin:12px auto;aspect-ratio:16/9}
+.pl video,.pl iframe{width:100%;height:100%;border:0;display:block;background:#000}
+.pl:fullscreen{max-width:none;margin:0;border-radius:0;aspect-ratio:auto}
+.ctl{position:absolute;left:0;right:0;bottom:0;padding:18px 10px 8px;background:linear-gradient(transparent,rgba(0,0,0,.85));display:flex;flex-wrap:wrap;align-items:center;gap:8px;color:#fff;transition:opacity .3s}
+.pl.hide .ctl{opacity:0;pointer-events:none}
+.ctl button{background:none;border:0;color:#fff;font-size:18px;cursor:pointer;padding:4px 8px}
+.ctl .pr{flex:1 1 100%;order:-1;height:6px;border-radius:3px;background:#555;position:relative;cursor:pointer;touch-action:none}
+.ctl .pr i{position:absolute;left:0;top:0;bottom:0;width:0;border-radius:3px;background:linear-gradient(90deg,#2ecc71,#ff4fa0,#e11)}
+.ctl .sp{flex:1}.ck{font-variant-numeric:tabular-nums;cursor:pointer;font-size:13px;padding:4px 8px;border-radius:8px;background:rgba(255,255,255,.15);user-select:none}
+.skip{position:absolute;right:12px;bottom:70px;display:none}
+.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:10px 0}
+.song{display:flex;gap:12px;padding:10px;margin-bottom:10px;align-items:center;border-radius:var(--r)}
+.song img{width:64px;height:64px;border-radius:10px;object-fit:cover;background:#333}
+#np{position:sticky;top:0;padding:12px;border-radius:var(--r);margin-bottom:12px;z-index:5}
+#lyr{height:150px;overflow:auto;text-align:center;color:var(--sub);font-size:17px;line-height:1.7}
+#lyr .cur{color:var(--txt);font-weight:700}
+#mv{width:100%;max-height:220px;background:#000;border-radius:12px;display:none}
+.set{display:flex;justify-content:space-between;align-items:center;padding:14px;border-radius:var(--r);margin-bottom:10px}
+.th6 label{display:block;padding:8px 0}
+/* ---- Modern UI layer ---- */
+body{background:radial-gradient(900px 500px at 15% -10%,color-mix(in srgb,var(--acc) 22%,transparent),transparent),radial-gradient(700px 400px at 100% 0,color-mix(in srgb,var(--acc) 12%,transparent),transparent),var(--bg);background-attachment:fixed;letter-spacing:-.01em}
+main{padding:20px 16px;max-width:1040px}
+h1{font-size:34px;font-weight:800;letter-spacing:-.03em}
+h2{font-size:20px;font-weight:700}
+nav{left:50%;right:auto;transform:translateX(-50%);bottom:calc(14px + env(safe-area-inset-bottom));width:min(92vw,460px);padding:6px;border-radius:999px;background:rgba(30,30,34,.65);backdrop-filter:blur(24px) saturate(160%);-webkit-backdrop-filter:blur(24px) saturate(160%);border:1px solid rgba(255,255,255,.12);box-shadow:0 10px 40px rgba(0,0,0,.5)}
+nav button{flex:1;border-radius:999px;padding:10px 4px;font-size:12px;transition:.25s}
+nav button.on{background:var(--acc);color:var(--accTxt)}
+.hero{min-height:260px;border-radius:28px;padding:26px;box-shadow:0 20px 60px rgba(0,0,0,.45);position:relative;overflow:hidden}
+.hero h1{font-size:40px}
+.btn{padding:12px 22px;box-shadow:0 6px 20px color-mix(in srgb,var(--acc) 35%,transparent);transition:transform .2s}
+.btn:active{transform:scale(.96)}
+.btn.g{background:rgba(255,255,255,.1);color:var(--txt);box-shadow:none;backdrop-filter:blur(12px)}
+.grid{gap:18px}
+.card{border-radius:22px;border:1px solid rgba(255,255,255,.07);background:rgba(255,255,255,.05);transition:transform .25s,box-shadow .25s;position:relative}
+.card:hover{transform:translateY(-4px) scale(1.02);box-shadow:0 18px 40px rgba(0,0,0,.5)}
+.th{position:relative;background-size:cover}
+.th::after{content:"▶";position:absolute;right:10px;bottom:10px;width:34px;height:34px;border-radius:50%;background:rgba(0,0,0,.55);backdrop-filter:blur(8px);display:grid;place-items:center;font-size:12px;color:#fff;opacity:0;transform:scale(.8);transition:.25s}
+.card:hover .th::after{opacity:1;transform:none}
+.card .t{padding:12px 14px 14px}
+.song{border-radius:22px}.song img{border-radius:14px}
+#np{background:rgba(30,30,34,.7);backdrop-filter:blur(24px);border-radius:24px;top:8px}
+#lyr{font-size:20px;font-weight:600;mask-image:linear-gradient(transparent,#000 25%,#000 75%,transparent)}
+.pl{border-radius:22px;box-shadow:0 24px 70px rgba(0,0,0,.6)}
+.ctl{padding:28px 14px 10px}
+.ctl .pr{height:5px}
+.ctl .pr:hover{height:8px}
+.skip{border-radius:12px;background:rgba(255,255,255,.18);color:#fff;backdrop-filter:blur(12px);border:1px solid rgba(255,255,255,.3);box-shadow:none}
+.set{border-radius:22px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.08)}
+#pv{background:var(--bg);backdrop-filter:blur(30px)}
+.rail{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px 2px 14px;scrollbar-width:none}.rail::-webkit-scrollbar{display:none}.rail .card{min-width:220px;scroll-snap-align:start}
+.ds{color:var(--sub);max-width:960px;margin:0 auto 6px}.pn{max-width:960px;margin:14px auto}
+.hero{min-height:300px;align-items:flex-end}
+#np{display:grid;grid-template-columns:1fr;gap:12px;text-align:center;padding:20px}
+#big{width:min(70vw,260px);aspect-ratio:1;object-fit:cover;border-radius:24px;margin:0 auto;box-shadow:0 24px 60px color-mix(in srgb,var(--acc) 40%,#000)}
+#np .row{justify-content:center}
+#sb{height:6px;border-radius:3px;background:rgba(255,255,255,.15);cursor:pointer;overflow:hidden}#sb i{display:block;height:100%;width:0;background:linear-gradient(90deg,#2ecc71,#ff4fa0,#e11)}
+#pb{width:56px;height:56px;padding:0;font-size:20px}
+.song{transition:transform .2s,background .2s}.song:hover{background:rgba(255,255,255,.1);transform:translateX(4px)}
+#np{grid-template-columns:56px 1fr auto;text-align:left;align-items:center;padding:12px;gap:8px 12px;border-radius:20px}
+#big{width:56px;border-radius:12px;box-shadow:none;margin:0}
+#nt{grid-column:2;font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#np .row{grid-column:3;grid-row:1;margin:0;gap:6px;flex-wrap:nowrap}
+#np .row .btn{padding:8px 12px;font-size:12px}
+#pb{width:44px;height:44px;font-size:16px;padding:0}
+#sb,#mv,#lyr{grid-column:1/-1}
+#lyr{height:96px;font-size:15px}
+.lb{display:block;max-width:960px;margin:8px auto 0;color:var(--acc);font-weight:700;letter-spacing:.1em;font-size:11px}
+.pl+.row,#pw+.row{max-width:960px;margin:10px auto}
+#pv{padding:0}
+.ab{position:sticky;top:0;z-index:5;display:flex;justify-content:space-between;align-items:center;padding:calc(12px + env(safe-area-inset-top)) 18px 12px;background:rgba(8,8,12,.85);backdrop-filter:blur(20px);border-bottom:1px solid rgba(255,255,255,.08)}
+.lg{display:flex;align-items:center;gap:12px;font-size:22px;font-weight:800;cursor:pointer}.lg img{height:44px;width:44px;border-radius:50%;object-fit:cover}.lg span{color:#ff4d6d}
+.hb{background:none;border:0;color:#fff;font-size:28px;cursor:pointer}
+.mn{display:none;position:absolute;right:14px;top:100%;background:#1c1c20;border-radius:16px;padding:6px;box-shadow:0 10px 40px #000a;min-width:170px}.mn.on{display:block}
+.mn button{display:block;width:100%;text-align:left;background:none;border:0;color:#fff;padding:12px 20px;font-size:16px;cursor:pointer}
+.pg{max-width:960px;margin:0 auto;padding:18px 16px 40px}
+.pg .lb{margin:6px 0 0;max-width:none;font-size:13px}
+.et{font-size:36px;font-weight:800;margin:4px 0 16px}
+.pg .ds{max-width:none;margin:12px 0 6px}.pg .pl{margin:0 0 6px}.pg .pn{margin:16px 0 24px}
+.er{display:flex;gap:14px;align-items:center;padding:12px 14px;margin-bottom:10px;border-radius:18px;background:rgba(255,255,255,.06);cursor:pointer;transition:background .2s}
+.er:hover{background:rgba(255,255,255,.1)}.er.cu{outline:2px solid #ff4d6d}
+.nb{width:46px;height:46px;border-radius:12px;background:rgba(255,255,255,.08);display:grid;place-items:center;color:#ff4d6d;font-weight:800;flex:none}
+.ld{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;background:rgba(0,0,0,.55);color:#fff;z-index:2;pointer-events:auto}
+.spn{width:44px;height:44px;border-radius:50%;border:4px solid rgba(255,255,255,.2);border-top-color:#ff4d6d;animation:sp 1s linear infinite}@keyframes sp{to{transform:rotate(360deg)}}
+.cdw{border-radius:22px;padding:28px 18px;text-align:center;background:linear-gradient(135deg,rgba(255,59,107,.25),rgba(46,204,113,.15));border:1px solid rgba(255,255,255,.1)}
+.cdw small{color:var(--sub);letter-spacing:.1em;font-weight:700}
+#cdt,#cdb{font-size:clamp(26px,8vw,44px);font-weight:800;margin:10px 0;font-variant-numeric:tabular-nums}
+</style></head><body>
+<main id="app"></main>
+<div id="pv"></div>
+<nav id="nav"></nav>
+<script>
+const $=(s,e=document)=>e.querySelector(s), LS=(k,v)=>{try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v)}catch(e){return null}};
+const RAW='https://raw.githubusercontent.com/MyMiraculousHub/MyMiraculousMediaServer/refs/heads/main/';
+const GH='https://github.com/MyMiraculousHub/MyMiraculousMediaServer/raw/refs/heads/main/Season-1/';
+const SA='https://github.com/StudioAlexLLC-let-build-it/MyMiraculousMediaServer/raw/refs/heads/main/Season-1/';
+const SAR='https://raw.githubusercontent.com/StudioAlexLLC-let-build-it/MyMiraculousMediaServer/refs/heads/main/Season-1/';
+const S=RAW+'Season-1/', P=RAW+'Pictures/', e=encodeURIComponent;
+const V=(id,h)=>`https://player.vimeo.com/video/${id}?h=${h}`, W=id=>`https://fast.wistia.net/embed/iframe/${id}?seo=false&videoFoam=true`;
+// Episodes 1-8: provider embeds. 9-18: custom player. skip:[start,end] seconds -> fill in to enable Skip Intro.
+const EPS=[
+{n:1,t:'Stormy Weather',embed:V('1241738677','ad1e5f542d')},{n:2,t:'The Bubbler',embed:V('1241750236','cb0f0caee9')},
+{n:3,t:'The Pharaoh',embed:V('1241902054','ec43ccc831')},{n:4,t:'Lady Wi-Fi',embed:W('ja8xf2eyt3')},
+{n:5,t:'Timebreaker',embed:W('brdi5ois1d')},{n:6,t:'Mr. Pigeon',embed:V('1241918463','74a7c80bce')},
+{n:7,t:'The Evillustrator',embed:V('1242050709','27572864cb')},{n:8,t:'Rogercop',embed:W('6baqxr48zq')},
+{n:9,t:'Copycat',th:[P+'IMG_7100.webp'],srcs:[SA+e('Season 1 - Episode 9 - Copycat (Uploaded by MyMiraculous).mp4')],vtt:SA+e('Season 1 - Episode 9 - Copycat (Uploaded by MyMiraculous).vtt')},
+{n:10,t:'Dark Cupid',th:[P+'IMG_7101.webp'],srcs:[SA+e('Season 1 - Episode 10 - Dark Cupid - Video 1.mp4'),SA+e('Season 1 - Episode 10 - Dark Cupid - Video 2.mp4')],vtt:SAR+e('Season 1 - Episode 10 - Dark Cupid - Subtitles.vtt')},
+{n:11,t:'Horrificator',srcs:[GH+'S01E11-Horrificator-1080p.mp4'],vtt:S+e('Season 1 - Episode 11 - Horrificator.vtt'),th:[P+e('Season 1 - Episode 11_Thumbnail_LQ.JPG')],note:'Swap in your original horrificator-player.html here to keep its exact design.'},
+{n:12,t:'Darkblade',srcs:[GH+e('Season 1 - Episode 12 - Darkblade.mp4')],vtt:S+e('Season - Episode Darkblade - Subtitles_EN.vtt'),th:[P+e('Season 1 - Episode Darkblade - Thumbail_HQ.webp')]},
+{n:13,t:'The Mime',srcs:[GH+e('Season 1 - Episode 13 - The-Mime.mp4')],vtt:S+e('Season - Episode 13 - The-Mime.vtt'),th:[P+e('Season 1 - The_Mime_P1.webp'),P+e('Season 1 - The_Mime_P2.png')]},
+{n:14,t:'Kung Food',srcs:[GH+e('Season 1 - Episode 14 - Kung Food.mp4')],vtt:S+e('Season - Episode 14 - Kung Food.vtt'),th:[P+'Kung_Food_477.webp']},
+{n:15,t:'Gamer',srcs:[GH+e('Season 1 - Episode 15 - Gamer.mp4')],vtt:S+e('Season - Episode 15 - Gamer.vtt'),th:[P+e('Season 1 - Episode Gamer_P1.webp'),P+e('Season 1 - Episode Gamer_P2.webp')]},
+{n:16,t:'Animan',srcs:[GH+e('Season 1 - Episode 16 - Animan.mp4')],vtt:S+'season-1-episode-16-animan.vtt',th:[P+e('Season 1 - Episode Animan_P1 .webp'),P+e('Season 1 - Episode Animan_P2.jpg'),P+e('Season 1 - Episode Animan_P3.jpeg')]},
+{n:17,t:'Antibug',srcs:[GH+e('Season 1 - Episode 17 - ANTIBUG.mp4')],vtt:S+e('Season - Episode 17 - ANTIBUG.vtt'),th:[P+e('Season 1 - Episode ANTIBUG.webp')]},
+{n:18,t:'The Puppeteer',srcs:[GH+e('Season - Episode 18 - The Puppeteer.mp4')],vtt:S+e('Season - Episode 18 - The Puppeteer.vtt'),th:[P+e('Season 1 - Episode The Puppeteer.webp')]}];
+const REL=new Date(2026,11,9,0,5,0).getTime(); // Dec 9, 12:05 AM (viewer's local time)
+const BAN=[P+'IMG_6851.png',P+'IMG_7088.webp']; // your two banners: fallback thumbnails
+const SKIP=[11,13,14,15,16]; // episodes with Skip Intro (first 30 seconds)
+EPS.forEach((x,i)=>{const pool=x.th||BAN;x.thumb=pool[Math.floor(Math.random()*pool.length)];if(x.embed&&!x.th)x.thumb=BAN[i%2];if(SKIP.includes(x.n))x.skip=[0,30];if(x.n==18)x.rel=REL});
+const M=RAW+'Music-Files/',L=RAW+'LRC-Music/';
+const SONGS=[
+{t:'Miraculous Theme',s:'Season 1–3',a:RAW+e('Miraculous_ Tales of Ladybug and Cat Noir - US Intro 0.mp3'),l:L+e('Miraculous Intro Music (Season 1-3).lrc'),c:P+'Miraculous%20Theme%20Season%201.GIF'},
+{t:'Miraculous Theme',s:'Season 4',a:RAW+e('MIRACULOUS _ 🐞 NEW OPENING - SEASON 4 ☯️ _ Tales of Ladybug and Cat Noir.mp3'),l:L+e('Miraculous Theme music (Season 4).lrc'),c:P+e('Miraculous Theme Season 4_Album Cover.gif')},
+{t:'Miraculous Theme',s:'Season 5',a:RAW+e('MIRACULOUS _ 🐞 NEW OPENING 🐾 _ SEASON 5 _ Tales of Ladybug & Cat Noir.mp3'),l:L+e('Miraculous Theme (Season 5).lrc'),c:P+'IMG_7047.jpeg'},
+{t:'Miraculous Theme',s:'Season 6',a:RAW+e('MIRACULOUS _ 🐞 SEASON 6 - NEW OPENING 🐾 _ Tales of Ladybug and Cat Noir.mp3'),l:L+e('Miraculous Theme (Season 6).lrc'),c:P+e('Miraculous Theme Season 6_LQ_Album_Cover.jpg')},
+{t:'Miraculous Theme',s:'Season 7',a:M+e('MIRACULOUS _ 🐞 SEASON 7 - NEW OPENING 🐾 _ Tales of Ladybug and Cat Noir 2.mp3'),v:RAW+'Music-Video/'+e('MIRACULOUS _ 🐞 SEASON 7 - NEW OPENING 🐾 _ Tales of Ladybug and Cat Noir 2.mp4'),l:L+e('Miraculous Theme (Season 7).lrc'),c:P+e('Miraculous Theme Season 7_LQ_Album Cover.jpg'),hq:P+e('Miraculous Theme Season 7 _H_Q_Album Cover.jpg')}];
+const SPECIAL={t:'Miraculous World: New York – United HeroeZ',y:2020,link:'https://1024terabox.com/s/1ZN1I62w261SoduKHD03cKQ',img:'Thumbnails/Specials-Season/IMG_7068.webp',d:'Set during French-American Friendship Week, featuring Hawk Moth, the Eagle Miraculous, and the United Heroez, including Majestia, Knightowl, Sparrow, and Uncanny Valley.'};
+const TABS=['Home','Episodes','Music','Credits','Settings'];
+let tab=LS('tab')||'Home',sub='Season 1';
+const nav=$('#nav'),app=$('#app'),pv=$('#pv');
+function go(t){tab=t;nav.innerHTML=TABS.map(x=>`<button class="${x==t?'on':''}" onclick="go('${x}')">${x}</button>`).join('');render();scrollTo(0,0)}
+function render(){({Home:home,Episodes:eps,Music:music,Credits:credits,Settings:settings})[tab]()}
+function home(){const L=EPS[EPS.length-1];app.innerHTML=`<div class="hero" style="background-image:linear-gradient(90deg,#000c,transparent 70%),url(${BAN[0]})"><div><img src="${P}logo.jpg" alt="" style="height:40px;border-radius:10px;margin-bottom:10px;display:block"><small style="color:#ddd;text-transform:uppercase;letter-spacing:.12em">New · Episode ${L.n}</small><h1>${L.t}</h1><div class="row"><button class="btn" onclick="play(${L.n})">▶ Watch now</button><button class="btn g" onclick="go('Episodes')">All episodes</button></div></div></div>
+<h2>Season 1</h2><div class="rail">${EPS.slice().reverse().map(c).join('')}</div>
+<h2>Specials</h2><div class="rail"><div class="card" onclick="sub='Specials';go('Episodes')"><div class="th" style="background-image:url('${SPECIAL.img}')"></div><div class="t"><b>United HeroeZ</b><br><small>${SPECIAL.y}</small></div></div></div>
+<h2>Theme songs</h2><div class="rail">${SONGS.map((x,i)=>`<div class="card" onclick="cur=${i};go('Music');song(${i})"><div class="th" style="background-image:url('${x.c}')"></div><div class="t"><b>${x.s}</b><br><small>Opening</small></div></div>`).join('')}</div>`}
+function c(x){return `<div class="card" onclick="play(${x.n})"><div class="th" style="${x.thumb?`background-image:url('${x.thumb}')`:''}"></div><div class="t"><b>${x.n}. ${x.t}</b><br><small>Season 1 · Episode ${x.n}${x.rel&&Date.now()<x.rel?' · Coming soon':''}</small></div></div>`}
+function eps(){app.innerHTML=`<h1>Episodes</h1><div class="seg">${['Season 1','Specials'].map(s=>`<button class="btn ${s==sub?'':'g'}" onclick="sub='${s}';eps()">${s}</button>`).join('')}</div>`+
+(sub=='Season 1'?(Date.now()<REL?`<div class="cdw" style="margin-bottom:16px"><small>MORE SEASON 1 EPISODES ARRIVE IN</small><div id="cdb">${cdf(REL-Date.now())}</div></div>`:'')+`<div class="grid">${EPS.map(c).join('')}</div>`:`<div class="card" style="cursor:default"><div class="th" style="background-image:url('${SPECIAL.img}')"></div><div class="t"><b>${SPECIAL.t}</b><br><small>${SPECIAL.y} · Between Seasons 3 and 4</small><p>${SPECIAL.d}</p><a class="btn" style="text-decoration:none;display:inline-block" href="${SPECIAL.link}" target="_blank" rel="noopener">Watch</a></div></div>`)}
+function closeP(){const v=$('video',pv);if(v)v.pause();clearInterval(window._ck);pv.classList.remove('on');pv.innerHTML=''}
+function play(n){const x=EPS.find(y=>y.n==n);pv.classList.add('on');pv.scrollTop=0;
+pv.innerHTML=`<div class="ab"><div class="lg" onclick="closeP()"><img src="${P}logo.jpg" alt=""><b>My<span>Miraculous</span></b></div><button class="hb" onclick="$('#mn').classList.toggle('on')">☰</button><div id="mn" class="mn">${TABS.map(t=>`<button onclick="closeP();go('${t}')">${t}</button>`).join('')}</div></div>
+<div class="pg"><div class="lb">SEASON 1 · EPISODE ${x.n}</div><h1 class="et">${x.t}</h1>`+(x.rel&&Date.now()<x.rel?cdHtml():x.embed?`<div class="pl"><iframe src="${x.embed}" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen></iframe></div>`:`<div id="pw"></div>`+(x.srcs.length>1?`<div class="row">${x.srcs.map((_,i)=>`<button class="btn g" onclick="srv(${i})">Server ${i+1}</button>`).join('')}</div>`:''))+`<p class="ds">${desc(x)}</p>${pn(x)}<h2>Season 1</h2><p class="ds">Choose another episode</p>${EPS.map(y=>`<div class="er ${y.n==x.n?'cu':''}" onclick="closeP();play(${y.n})"><span class="nb">${y.n}</span><div><b>${y.t}</b><br><small>Episode ${y.n}</small></div></div>`).join('')}</div>`;
+window._cx=x.n;if(x.rel&&Date.now()<x.rel){tickCd()}else if(!x.embed){window._x=x;srv(0)}}
+const cdf=ms=>{const t=Math.max(0,ms/1e3|0),d=t/86400|0,h=t%86400/3600|0,m=t%3600/60|0,sc=t%60;return(d?d+'d ':'')+h+'h '+m+'m '+sc+'s'};
+const cdHtml=()=>`<div class="cdw"><small>COMING SOON · DECEMBER 9 · 12:05 AM</small><div id="cdt">${cdf(REL-Date.now())}</div><small>This episode unlocks automatically.</small></div>`;
+function tickCd(){const left=REL-Date.now(),a=$('#cdt'),b=$('#cdb');if(a)a.textContent=cdf(left);if(b)b.textContent=cdf(left);if(left<=0){if(a)play(window._cx);else if(b)eps()}}
+setInterval(tickCd,1000);
+const desc=x=>`Ladybug and Cat Noir face the akumatized villain “${x.t}” in Paris. <small style="color:var(--sub)">(Auto-generated description)</small>`;
+const pn=x=>`<div class="row pn">${x.n>1?`<button class="btn g" onclick="closeP();play(${x.n-1})">← Previous</button>`:''}${x.n<EPS.length?`<button class="btn" onclick="closeP();play(${x.n+1})">Next episode →</button>`:''}</div>`;
+function srv(i){const x=window._x,t=window._t||0;$('#pw').innerHTML=player(x,i);initPlayer($('#pw .pl'),x)}
+function player(x,i){return `<div class="pl"><video playsinline webkit-playsinline preload="auto" ${x.thumb?`poster="${x.thumb}"`:''} src="${fix(x.srcs[i])}"></video><div class="ld"><div class="spn"></div><span>Loading…</span></div>
+<button class="btn skip">Skip Intro</button>
+<div class="ctl"><div class="pr"><i></i></div><button class="pp">▶</button><span class="tm">0:00</span><span class="sp"></span><span class="ck" title="Tap to switch 12/24-hour"></span><button class="cc" title="Captions">CC</button><button class="fs" title="Fullscreen">⛶</button></div></div>`}
+const fix=u=>u.replace(/^https:\/\/github\.com\/([^/]+\/[^/]+)\/raw\//,'https://raw.githubusercontent.com/$1/');
+const f=s=>{s=s|0;return(s/60|0)+':'+String(s%60).padStart(2,'0')};
+function initPlayer(p,x){const v=$('video',p),pp=$('.pp',p),bar=$('.pr',p),fill=$('i',bar),ck=$('.ck',p),sk=$('.skip',p);let tr=null,ht;fetch(fix(x.vtt)).then(r=>r.text()).then(t=>{const el=document.createElement('track');el.kind='subtitles';el.label='English';el.srclang='en';el.src=URL.createObjectURL(new Blob([t],{type:'text/vtt'}));v.appendChild(el);tr=el.track;tr.mode='showing'}).catch(()=>{});
+const wake=()=>{p.classList.remove('hide');clearTimeout(ht);ht=setTimeout(()=>{if(!v.paused)p.classList.add('hide')},10000)};
+['mousemove','touchstart','click','keydown'].forEach(ev=>p.addEventListener(ev,wake,{passive:true}));
+const ld=$('.ld',p),lt=$('.ld span',p),show=m=>{ld.style.display='flex';lt.textContent=m||'Loading…'},hideL=()=>{ld.style.display='none'};
+['loadstart','waiting','seeking'].forEach(ev=>v.addEventListener(ev,()=>show()));['canplay','playing','seeked'].forEach(ev=>v.addEventListener(ev,hideL));
+v.addEventListener('error',()=>{ld.style.display='flex';ld.innerHTML='<span>Couldn’t load this video.</span><button class="btn" style="margin-top:10px">Retry</button>';$('.btn',ld).onclick=()=>{ld.innerHTML='<div class="spn"></div><span>Loading…</span>';v.load()}});
+const tog=()=>v.paused?v.play():v.pause();pp.onclick=tog;v.onclick=tog;
+v.onplay=v.onpause=()=>{pp.textContent=v.paused?'▶':'❚❚';wake()};
+v.ontimeupdate=()=>{fill.style.width=(v.currentTime/v.duration*100||0)+'%';$('.tm',p).textContent=f(v.currentTime)+' / '+f(v.duration||0);if(x.skip)sk.style.display=v.currentTime>=x.skip[0]&&v.currentTime<x.skip[1]?'block':'none'};
+sk.onclick=()=>{v.currentTime=x.skip[1]};
+const seek=ev=>{const r=bar.getBoundingClientRect();v.currentTime=Math.max(0,Math.min(1,((ev.touches?ev.touches[0].clientX:ev.clientX)-r.left)/r.width))*v.duration};
+bar.onclick=seek;bar.addEventListener('touchmove',seek,{passive:true});
+$('.cc',p).onclick=()=>{if(tr)tr.mode=tr.mode=='showing'?'hidden':'showing'};if(tr)tr.mode='showing';
+$('.fs',p).onclick=()=>{const d=document;if(d.fullscreenElement||d.webkitFullscreenElement){(d.exitFullscreen||d.webkitExitFullscreen).call(d)}else if(p.requestFullscreen)p.requestFullscreen();else if(p.webkitRequestFullscreen)p.webkitRequestFullscreen();else if(v.webkitEnterFullscreen)v.webkitEnterFullscreen()}; // iOS iPhone falls back to native fullscreen
+const tick=()=>{const is24=LS('dcClock24')=='1',d=new Date();ck.textContent=is24?d.toLocaleTimeString([],{hour:'2-digit',minute:'2-digit',hour12:false}):d.toLocaleTimeString([],{hour:'numeric',minute:'2-digit',hour12:true})};
+ck.onclick=()=>{LS('dcClock24',LS('dcClock24')=='1'?'0':'1');tick()};tick();clearInterval(window._ck);window._ck=setInterval(tick,10000);wake();const ap=()=>{const q=v.play();if(q&&q.catch)q.catch(()=>{})};ap();v.addEventListener('canplay',()=>{if(v.paused&&v.currentTime==0)ap()},{once:true})}
+// MUSIC
+let cur=null,rep=false,lines=[];
+function music(){app.innerHTML=`<h1>Music</h1><div id="np" class="card" style="cursor:default"><img id="big" src="${cur!=null?SONGS[cur].c:SONGS[0].c}" alt=""><b id="nt">Pick a song</b><div id="sb"><i></i></div><video id="mv" playsinline></video><div id="lyr"></div><div class="row"><button class="btn" id="pb">▶</button><button class="btn g" id="rp">Repeat: ${rep?'On':'Off'}</button><span id="ex"></span></div></div>`+SONGS.map((s,i)=>`<div class="card song" onclick="song(${i})"><img src="${s.c}" id="cv${i}" alt=""><div><b>${s.t}</b><br><small>${s.s}</small></div></div>`).join('');
+const m=$('#mv');m.loop=rep;$('#rp').onclick=()=>{rep=!rep;m.loop=rep;$('#rp').textContent='Repeat: '+(rep?'On':'Off')};
+$('#pb').onclick=()=>m.paused?m.play():m.pause();$('#sb').onclick=ev=>{const r=ev.currentTarget.getBoundingClientRect();m.currentTime=(ev.clientX-r.left)/r.width*m.duration};m.onplay=m.onpause=()=>$('#pb').textContent=m.paused?'▶':'❚❚';
+m.ontimeupdate=()=>{$('#sb i').style.width=(m.currentTime/m.duration*100||0)+'%';let k=-1;lines.forEach((l,i)=>{if(m.currentTime>=l[0])k=i});[...$('#lyr').children].forEach((d,i)=>{d.className=i==k?'cur':'';if(i==k)d.scrollIntoView({block:'center',behavior:'smooth'})})};
+if(cur!=null){song(cur,true)}}
+async function song(i,keep){cur=i;const s=SONGS[i],m=$('#mv');$('#nt').textContent=s.t+' · '+s.s;$('#big').src=s.c;
+if(!keep){m.src=s.a;m.loop=rep;m.play().catch(()=>{})}
+$('#ex').innerHTML=s.v?`<button class="btn g" id="av">Video</button><button class="btn g" id="q">${s.hq?'HQ cover':''}</button>`:'';
+if(s.v){$('#av').onclick=()=>{const t=m.currentTime,pl=!m.paused,vid=m.style.display!='block';m.src=vid?s.v:s.a;m.style.display=vid?'block':'none';$('#av').textContent=vid?'Audio':'Video';m.currentTime=t;if(pl)m.play()};
+$('#q').onclick=()=>{const im=$('#cv'+i),hq=im.src==s.hq;im.src=hq?s.c:s.hq;$('#q').textContent=hq?'HQ cover':'LQ cover'}}
+lines=[];$('#lyr').textContent='Loading lyrics…';
+try{const t=await(await fetch(s.l)).text();lines=[...t.matchAll(/\[(\d+):(\d+(?:\.\d+)?)\](.*)/g)].map(r=>[r[1]*60+ +r[2],r[3].trim()]);$('#lyr').innerHTML=lines.map(l=>`<div>${l[1]||'♪'}</div>`).join('')}catch(e){$('#lyr').textContent='Lyrics unavailable'}}
+function credits(){app.innerHTML=`<h1>Credits</h1><div class="card set" style="cursor:default;display:block"><p>MyMiraculous is a fan-made project. Miraculous and all related characters, episodes and music belong to their respective owners.</p><p>Built by StudioAlexLLC.</p></div>`}
+function settings(){const th=LS('theme')||'appletv',lite=LS('lite')=='1';
+app.innerHTML=`<h1>Settings</h1><div class="card set" style="cursor:default"><div><b>Lite Mode</b><br><small>Simpler interface, fewer effects</small></div><input type="checkbox" id="lt" ${lite?'checked':''} style="width:22px;height:22px"></div>
+<div class="card set th6" style="cursor:default;display:block"><b>Theme</b>${[['glass','Liquid Glass UI'],['appletv','Apple TV (default)'],['disney','Disney'],['netflix','Netflix'],['youtube','YouTube'],['miraculous','Miraculous']].map(t=>`<label><input type="radio" name="th" value="${t[0]}" ${t[0]==th?'checked':''}> ${t[1]}</label>`).join('')}</div>`;
+$('#lt').onchange=e=>{LS('lite',e.target.checked?'1':'0');apply()};document.querySelectorAll('[name=th]').forEach(r=>r.onchange=()=>{LS('theme',r.value);apply()})}
+function apply(){document.body.dataset.theme=LS('theme')||'appletv';document.body.classList.toggle('lite',LS('lite')=='1')}
+document.addEventListener('keydown',ev=>{if(ev.key=='Escape'&&pv.classList.contains('on')&&!document.fullscreenElement)closeP()});
+apply();go(tab);
+</script></body></html>
