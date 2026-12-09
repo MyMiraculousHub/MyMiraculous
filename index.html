@@ -116,6 +116,41 @@ nav button.on{background:var(--acc);color:var(--accTxt)}
 .cdw{border-radius:22px;padding:28px 18px;text-align:center;background:linear-gradient(135deg,rgba(255,59,107,.25),rgba(46,204,113,.15));border:1px solid rgba(255,255,255,.1)}
 .cdw small{color:var(--sub);letter-spacing:.1em;font-weight:700}
 #cdt,#cdb{font-size:clamp(26px,8vw,44px);font-weight:800;margin:10px 0;font-variant-numeric:tabular-nums}
+/* ---- v3 modern layer ---- */
+nav{width:min(94vw,520px);padding:6px}
+nav button{display:flex;flex-direction:column;align-items:center;gap:3px;padding:8px 2px;font-size:10px;letter-spacing:.02em}
+nav button img{width:26px;height:26px;object-fit:contain;opacity:.65;transition:.25s}
+nav button.on{background:rgba(255,255,255,.14);color:var(--txt)}nav button.on img{opacity:1;transform:translateY(-1px) scale(1.08)}
+main>h1{background:linear-gradient(90deg,#fff,#ffb3c8 70%);-webkit-background-clip:text;background-clip:text;color:transparent}
+@keyframes up{from{opacity:0;transform:translateY(12px)}}.card,.er,.cdw{animation:up .45s both}
+.tiles{display:flex;gap:10px;justify-content:center;margin:12px 0 4px}
+.tl{min-width:68px;padding:12px 8px;border-radius:18px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.1);backdrop-filter:blur(12px)}
+.tl b{display:block;font-size:28px;font-variant-numeric:tabular-nums}.tl span{font-size:11px;color:var(--sub);letter-spacing:.08em;text-transform:uppercase}
+.ib{padding:8px 12px;opacity:.55}.ib.on{opacity:1;background:var(--acc)}.ib img{width:22px;height:22px;display:block}
+/* player */
+.pl{touch-action:manipulation;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;border-radius:24px}
+.ctl{left:12px;right:12px;bottom:12px;padding:14px 12px 8px;border-radius:22px;background:rgba(20,20,26,.55);backdrop-filter:blur(22px) saturate(160%);-webkit-backdrop-filter:blur(22px) saturate(160%);border:1px solid rgba(255,255,255,.14);box-shadow:0 12px 40px rgba(0,0,0,.5)}
+.ctl button{font-size:17px;border-radius:12px;min-width:40px;height:38px}.ctl button:active{background:rgba(255,255,255,.15)}
+.ctl .pp{background:rgba(255,255,255,.16);border-radius:50%;width:42px;height:42px;font-size:15px}
+.ctl .pr{height:6px;border-radius:6px;background:rgba(255,255,255,.2);overflow:visible;margin-bottom:6px}.ctl .pr:hover{height:8px}
+.ctl .pr i{border-radius:6px;background:linear-gradient(90deg,#2ecc71,#ff4fa0,#e11,#ff4fa0,#2ecc71);background-size:300% 100%;animation:flow 2.5s linear infinite;box-shadow:0 0 14px rgba(255,79,160,.6)}
+.ctl .pr i::after{content:"";position:absolute;right:-6px;top:50%;width:14px;height:14px;margin-top:-7px;border-radius:50%;background:#fff;box-shadow:0 0 10px rgba(255,79,160,.9)}
+@keyframes flow{to{background-position:300% 0}}
+.ck{background:rgba(255,255,255,.14);border-radius:999px;padding:6px 12px}
+.fx{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%) scale(.9);padding:12px 22px;border-radius:999px;background:rgba(0,0,0,.6);backdrop-filter:blur(14px);color:#fff;font-weight:700;opacity:0;pointer-events:none;transition:.2s;z-index:3;white-space:nowrap}
+.fx.show{opacity:1;transform:translate(-50%,-50%)}.fx.show.l{left:25%}.fx.show.r{left:75%}
+.spn{width:80px;height:80px;border:0;border-radius:0;object-fit:contain;animation:sp 1.1s linear infinite}
+.ld{background:rgba(0,0,0,.6);backdrop-filter:blur(6px)}
+/* compact player controls */
+.ctl{left:8px;right:8px;bottom:8px;padding:8px 8px 4px;gap:4px;border-radius:16px}
+.ctl button{font-size:14px;min-width:32px;height:30px;padding:2px 6px}
+.ctl .pp{width:34px;height:34px;font-size:12px}
+.ctl .pr{height:4px;margin-bottom:4px}.ctl .pr:hover{height:6px}
+.ctl .pr i::after{width:10px;height:10px;margin-top:-5px;right:-5px}
+.ctl .tm{font-size:11px}.ck{font-size:11px;padding:4px 9px}
+.skip{bottom:52px;right:10px;padding:7px 14px;font-size:12px}
+.fx{padding:8px 16px;font-size:13px}
+@media(max-width:520px){.ctl{padding:6px 8px 2px}.ctl .tm{font-size:10px}}
 </style></head><body>
 <main id="app"></main>
 <div id="pv"></div>
@@ -153,9 +188,10 @@ const EPS=[
 {n:25,t:'Ladybug & Cat Noir — Origins, Part 1',srcs:['https://github.com/MyMiraculousHub/MyMiraculousMediaServer/raw/refs/heads/main/Season-1/Season%201%20-%20Episode%2025%20Ladybug%20&%20Cat%20Noir%20-%20Origins,%20Part%201.mp4'],vtt:'https://raw.githubusercontent.com/MyMiraculousHub/MyMiraculousMediaServer/refs/heads/main/Season-1/Season%201%20-%20Episodes%2025%20Ladybug%20%26%20Cat%20Noir%20-%20Origins%2C%20Part%201.vtt'},
 {n:26,t:'Stoneheart — Origins, Part 2',srcs:['https://github.com/MyMiraculousHub/MyMiraculousMediaServer/raw/refs/heads/main/Season-1/Season%201%20-%20Episode%2026%20Stone%20Heart%20-%20Origins,%20Part%202.mp4'],vtt:'https://raw.githubusercontent.com/MyMiraculousHub/MyMiraculousMediaServer/refs/heads/main/Season-1/Season%201%20-%20Episode%2026%20Stoneheart%20-%20Origins%2C%20Part%202.vtt'}];
 const REL=new Date(2026,11,9,0,5,0).getTime(); // Dec 9, 12:05 AM (viewer's local time)
-const BAN=[P+'IMG_6851.png',P+'IMG_7088.webp']; // your two banners: fallback thumbnails
+const BAN=[P+'IMG_6851.png',P+'IMG_7088.webp',P+'Banner%203.JPG',P+'Banner%204.WEBP'];
+const NEW=new Date(2026,11,16,0,5,0).getTime(); // Wed Dec 16, 12:05 AM (viewer's local time) // your two banners: fallback thumbnails
 const SKIP=[11,13,14,15,16]; // episodes with Skip Intro (first 30 seconds)
-EPS.forEach((x,i)=>{const pool=x.th||BAN;x.thumb=pool[Math.floor(Math.random()*pool.length)];if(x.embed&&!x.th)x.thumb=BAN[i%2];if(SKIP.includes(x.n))x.skip=[0,30];});
+EPS.forEach((x,i)=>{const pool=x.th||BAN;x.thumb=pool[Math.floor(Math.random()*pool.length)];if(x.embed&&!x.th)x.thumb=BAN[i%BAN.length];if(SKIP.includes(x.n))x.skip=[0,30];if([19,20,22,23,24].includes(x.n))x.skip=[0,29];});
 const M=RAW+'Music-Files/',L=RAW+'LRC-Music/';
 const SONGS=[
 {t:'Miraculous Theme',s:'Season 1–3',a:RAW+e('Miraculous_ Tales of Ladybug and Cat Noir - US Intro 0.mp3'),l:L+e('Miraculous Intro Music (Season 1-3).lrc'),c:P+'Miraculous%20Theme%20Season%201.GIF'},
@@ -163,13 +199,15 @@ const SONGS=[
 {t:'Miraculous Theme',s:'Season 5',a:RAW+e('MIRACULOUS _ 🐞 NEW OPENING 🐾 _ SEASON 5 _ Tales of Ladybug & Cat Noir.mp3'),l:L+e('Miraculous Theme (Season 5).lrc'),c:P+'IMG_7047.jpeg'},
 {t:'Miraculous Theme',s:'Season 6',a:RAW+e('MIRACULOUS _ 🐞 SEASON 6 - NEW OPENING 🐾 _ Tales of Ladybug and Cat Noir.mp3'),l:L+e('Miraculous Theme (Season 6).lrc'),c:P+e('Miraculous Theme Season 6_LQ_Album_Cover.jpg')},
 {t:'Miraculous Theme',s:'Season 7',a:M+e('MIRACULOUS _ 🐞 SEASON 7 - NEW OPENING 🐾 _ Tales of Ladybug and Cat Noir 2.mp3'),v:RAW+'Music-Video/'+e('MIRACULOUS _ 🐞 SEASON 7 - NEW OPENING 🐾 _ Tales of Ladybug and Cat Noir 2.mp4'),l:L+e('Miraculous Theme (Season 7).lrc'),c:P+e('Miraculous Theme Season 7_LQ_Album Cover.jpg'),hq:P+e('Miraculous Theme Season 7 _H_Q_Album Cover.jpg')}];
-const SPECIAL={t:'Miraculous World: New York – United HeroeZ',y:2020,link:'https://1024terabox.com/s/1ZN1I62w261SoduKHD03cKQ',img:'Thumbnails/Specials-Season/IMG_7068.webp',d:'Set during French-American Friendship Week, featuring Hawk Moth, the Eagle Miraculous, and the United Heroez, including Majestia, Knightowl, Sparrow, and Uncanny Valley.'};
+const SPECIAL={t:'Miraculous World: New York – United HeroeZ',y:2020,link:'https://1024terabox.com/s/1ZN1I62w261SoduKHD03cKQ',img:RAW+'Thumbnails/Specials-Season/IMG_7068.webp',d:'Set during French-American Friendship Week, featuring Hawk Moth, the Eagle Miraculous, and the United Heroez, including Majestia, Knightowl, Sparrow, and Uncanny Valley.'};
 const TABS=['Home','Episodes','Music','Credits','Settings'];
+const IC=RAW+'Pictures/UI-Icons/',ICON={Home:'Home_Icon_UI.PNG',Episodes:'Episodes_Icon_Ui.PNG',Music:'Music_Icon_UI.PNG',Credits:'Credits_Icon_UI.PNG',Settings:'Settings_Icon_UI.PNG'};
 let tab=LS('tab')||'Home',sub='Season 1';
 const nav=$('#nav'),app=$('#app'),pv=$('#pv');
-function go(t){tab=t;nav.innerHTML=TABS.map(x=>`<button class="${x==t?'on':''}" onclick="go('${x}')">${x}</button>`).join('');render();scrollTo(0,0)}
+function go(t){tab=t;nav.innerHTML=TABS.map(x=>`<button class="${x==t?'on':''}" onclick="go('${x}')"><img src="${IC+ICON[x]}" alt=""><span>${x}</span></button>`).join('');render();scrollTo(0,0)}
 function render(){({Home:home,Episodes:eps,Music:music,Credits:credits,Settings:settings})[tab]()}
-function home(){const L=EPS[EPS.length-1];app.innerHTML=`<div class="hero" style="background-image:linear-gradient(90deg,#000c,transparent 70%),url(${BAN[0]})"><div><img src="${P}logo.jpg" alt="" style="height:40px;border-radius:10px;margin-bottom:10px;display:block"><small style="color:#ddd;text-transform:uppercase;letter-spacing:.12em">New · Episode ${L.n}</small><h1>${L.t}</h1><div class="row"><button class="btn" onclick="play(${L.n})">▶ Watch now</button><button class="btn g" onclick="go('Episodes')">All episodes</button></div></div></div>
+function home(){const L=EPS[EPS.length-1];app.innerHTML=`<div class="hero" style="background-image:linear-gradient(90deg,#000c,transparent 70%),url(${BAN[Math.floor(Math.random()*BAN.length)]})"><div><img src="${P}logo.jpg" alt="" style="height:40px;border-radius:10px;margin-bottom:10px;display:block"><small style="color:#ddd;text-transform:uppercase;letter-spacing:.12em">New · Episode ${L.n}</small><h1>${L.t}</h1><div class="row"><button class="btn" onclick="play(${L.n})">▶ Watch now</button><button class="btn g" onclick="go('Episodes')">All episodes</button></div></div></div>
+<div class="cdw" style="margin:18px 0"><small>COMING WEDNESDAY, DECEMBER 16 · 12:05 AM</small><div class="tiles" id="cd2">${tiles(NEW-Date.now())}</div></div>
 <h2>Season 1</h2><div class="rail">${EPS.slice().reverse().map(c).join('')}</div>
 <h2>Specials</h2><div class="rail"><div class="card" onclick="sub='Specials';go('Episodes')"><div class="th" style="background-image:url('${SPECIAL.img}')"></div><div class="t"><b>United HeroeZ</b><br><small>${SPECIAL.y}</small></div></div></div>
 <h2>Theme songs</h2><div class="rail">${SONGS.map((x,i)=>`<div class="card" onclick="cur=${i};go('Music');song(${i})"><div class="th" style="background-image:url('${x.c}')"></div><div class="t"><b>${x.s}</b><br><small>Opening</small></div></div>`).join('')}</div>`}
@@ -183,13 +221,15 @@ pv.innerHTML=`<div class="ab"><div class="lg" onclick="closeP()"><img src="${P}l
 window._cx=x.n;if(x.rel&&Date.now()<x.rel){tickCd()}else if(!x.embed){window._x=x;srv(0)}}
 const cdf=ms=>{const t=Math.max(0,ms/1e3|0),d=t/86400|0,h=t%86400/3600|0,m=t%3600/60|0,sc=t%60;return(d?d+'d ':'')+h+'h '+m+'m '+sc+'s'};
 const cdHtml=()=>`<div class="cdw"><small>COMING SOON · DECEMBER 9 · 12:05 AM</small><div id="cdt">${cdf(REL-Date.now())}</div><small>This episode unlocks automatically.</small></div>`;
-function tickCd(){const left=REL-Date.now(),a=$('#cdt'),b=$('#cdb');if(a)a.textContent=cdf(left);if(b)b.textContent=cdf(left);if(left<=0){if(a)play(window._cx);else if(b)eps()}}
+function tiles(ms){if(ms<=0)return'<b>Available now!</b>';const t=ms/1e3|0;return[[t/86400|0,'Days'],[t%86400/3600|0,'Hours'],[t%3600/60|0,'Min'],[t%60,'Sec']].map(a=>`<div class="tl"><b>${String(a[0]).padStart(2,'0')}</b><span>${a[1]}</span></div>`).join('')}
+function tickCd(){const c2=$('#cd2');if(c2)c2.innerHTML=tiles(NEW-Date.now());const left=REL-Date.now(),a=$('#cdt'),b=$('#cdb');if(a)a.textContent=cdf(left);if(b)b.textContent=cdf(left);if(left<=0){if(a)play(window._cx);else if(b)eps()}}
 setInterval(tickCd,1000);
-const desc=x=>`Ladybug and Cat Noir face the akumatized villain “${x.t}” in Paris. <small style="color:var(--sub)">(Auto-generated description)</small>`;
+const DESC={"1": "Aurore Beauréal loses a kids' TV forecaster contest and is akumatized into Stormy Weather, a villain who controls the weather. Marinette and Adrien become Ladybug and Cat Noir to stop her, each unaware of the other's identity.", "2": "Adrien's father refuses to let him have a birthday party, which angers his best friend Nino. Nino is akumatized into the Bubbler and traps every adult in floating bubbles.", "3": "Jalil, assistant curator of the Louvre's Egyptian exhibit, is turned down by his father when he wants to try an ancient spell. He is akumatized into the Pharaoh, who wields the powers of the Egyptian gods.", "4": "Alya hunts for Ladybug's identity and is suspended after Chloé catches her photographing Ladybug's gear in a locker. She is akumatized into Lady Wifi, who fires magical icons and teleports through phones.", "5": "Alix's heirloom pocket watch is destroyed after a race at the Trocadéro. She is akumatized into Timebreaker, who makes people fade away with a touch and can travel back in time.", "6": "Xavier Ramier is told by a police officer to stop feeding pigeons and becomes Mr. Pigeon, who commands huge flocks. Meanwhile, Marinette enters her school's fashion design contest.", "7": "Nathaniel is mocked by Chloé after dozing off while drawing and is sent to the principal's office. He is akumatized into the Evillustrator, who can draw and erase things in real life.", "8": "Plagg gets stuck in Chloé's bracelet, and Chloé blames Marinette. Officer Roger is fired after refusing to arrest her and is akumatized into Rogercop, who forces people to carry out sentences.", "9": "Sculptor Théo Barbot unveils a statue of Ladybug and Cat Noir, but only Cat Noir shows up. Jealous, Théo becomes Copycat, a Cat Noir double who tries to frame the real hero.", "10": "On Valentine's Day, Kim asks Chloé to be his valentine and is rejected. He is akumatized into Dark Cupid, whose arrows replace love and friendship with hate.", "11": "Marinette's class shoots a horror film, but Mylène is too easily frightened to finish a scene, and Chloé mocks her for it. She is akumatized into Horrificator, a slimy monster that feeds on fear.", "12": "After André Bourgeois wins the mayoral election by a landslide, fencing teacher Armand D'Argencourt is mocked by the media. He is akumatized into Darkblade, an armored knight who turns people into knights.", "13": "Mylène's father Fred, a mime artist, is tricked into missing his bus so his understudy can take the lead role. He is akumatized into The Mime, whose gestures create real invisible objects.", "14": "Marinette's great-uncle Wang Cheng visits Paris for a cooking competition, where Chloé sabotages his soup. He is akumatized into Kung Food, who attacks with food-themed weapons.", "15": "Marinette teams up with Adrien for a school video game tournament and takes the spot of Max, who had trained for a year. Max is akumatized into Gamer, who turns people into experience points.", "16": "Nino asks Marinette on a date at the zoo, where Kim mocks the new panther and angers the zookeeper Otis. Otis is akumatized into Animan, who can transform into any animal.", "17": "Sabrina, akumatized into the invisible Vanisher, torments Chloé. When Ladybug turns Chloé down, Chloé herself is akumatized into Antibug.", "18": "Marinette babysits Manon, whose dolls of the heroes are taken away. Manon is akumatized into the Puppeteer, who controls the people her dolls are based on.", "19": "Juleka is nervous about the class photo, and Chloé has her locked in a bathroom. Feeling invisible, she is akumatized into Reflekta, who makes people look exactly like her.", "20": "Rock star Jagged Stone is pushed by his manager to team up with a young EDM artist who then insults him. He is akumatized into Guitar Villain, firing mind-controlling sound waves, with his crocodile Fang turned into a dragon.", "21": "Vincent, an obsessed fan of Jagged Stone, is thrown out of the hotel when he tries to take a photo. He is akumatized into Pixelator, who traps people inside photographs.", "22": "Rose's letter to Prince Ali is torn up by Chloé, and Rose is akumatized into Princess Fragrance, whose perfume makes people serve her. Meanwhile, Tikki falls ill and Marinette looks for help.", "23": "Hypnotist Simon Grimault fails to hypnotize Gabriel Agreste on a game show and is akumatized into Simon Says, who hypnotizes people with playing cards. Ladybug learns that Adrien's mother has gone missing.", "24": "Lila Rossi claims to be a friend of Ladybug and takes a grimoire that Adrien found in his father's safe. When Ladybug exposes her, Lila becomes Volpina, and Marinette is led to Master Fu.", "25": "Hawk Moth emerges to hunt the Ladybug and Cat Miraculouses, and Master Fu searches for new heroes. Ivan becomes Hawk Moth's first victim, Stoneheart, and Ladybug and Cat Noir transform for the first time.", "26": "Stoneheart returns with an army of stone copies. Marinette tries to hand her Miraculous to Alya but has to become Ladybug again, and Hawk Moth demands that the heroes surrender their Miraculous."};
+const desc=x=>(DESC[x.n]||'')+` <small style="color:var(--sub)">(Auto-generated description)</small>`;
 const pn=x=>`<div class="row pn">${x.n>1?`<button class="btn g" onclick="closeP();play(${x.n-1})">← Previous</button>`:''}${x.n<EPS.length?`<button class="btn" onclick="closeP();play(${x.n+1})">Next episode →</button>`:''}</div>`;
 function srv(i){const x=window._x,t=window._t||0;$('#pw').innerHTML=player(x,i);initPlayer($('#pw .pl'),x)}
-function player(x,i){return `<div class="pl"><video playsinline webkit-playsinline preload="auto" ${x.thumb?`poster="${x.thumb}"`:''} src="${fix(x.srcs[i])}"></video><div class="ld"><div class="spn"></div><span>Loading…</span></div>
-<button class="btn skip">Skip Intro</button>
+function player(x,i){return `<div class="pl"><video playsinline webkit-playsinline preload="auto" ${x.thumb?`poster="${x.thumb}"`:''} src="${fix(x.srcs[i])}"></video><div class="ld"><img class="spn" src="${IC}Loading_Circle_UI.PNG" alt=""><span>Loading…</span></div>
+<div class="fx"></div><button class="btn skip">Skip Intro</button>
 <div class="ctl"><div class="pr"><i></i></div><button class="pp">▶</button><span class="tm">0:00</span><span class="sp"></span><span class="ck" title="Tap to switch 12/24-hour"></span><button class="cc" title="Captions">CC</button><button class="fs" title="Fullscreen">⛶</button></div></div>`}
 const fix=u=>u.replace(/^https:\/\/github\.com\/([^/]+\/[^/]+)\/raw\//,'https://raw.githubusercontent.com/$1/');
 const f=s=>{s=s|0;return(s/60|0)+':'+String(s%60).padStart(2,'0')};
@@ -198,8 +238,15 @@ const wake=()=>{p.classList.remove('hide');clearTimeout(ht);ht=setTimeout(()=>{i
 ['mousemove','touchstart','click','keydown'].forEach(ev=>p.addEventListener(ev,wake,{passive:true}));
 const ld=$('.ld',p),lt=$('.ld span',p),show=m=>{ld.style.display='flex';lt.textContent=m||'Loading…'},hideL=()=>{ld.style.display='none'};
 ['loadstart','waiting','seeking'].forEach(ev=>v.addEventListener(ev,()=>show()));['canplay','playing','seeked'].forEach(ev=>v.addEventListener(ev,hideL));
-v.addEventListener('error',()=>{ld.style.display='flex';ld.innerHTML='<span>Couldn’t load this video.</span><button class="btn" style="margin-top:10px">Retry</button>';$('.btn',ld).onclick=()=>{ld.innerHTML='<div class="spn"></div><span>Loading…</span>';v.load()}});
-const tog=()=>v.paused?v.play():v.pause();pp.onclick=tog;v.onclick=tog;
+v.addEventListener('error',()=>{ld.style.display='flex';ld.innerHTML='<span>Couldn’t load this video.</span><button class="btn" style="margin-top:10px">Retry</button>';$('.btn',ld).onclick=()=>{ld.innerHTML='<img class="spn" src="'+IC+'Loading_Circle_UI.PNG" alt=""><span>Loading…</span>';v.load()}});
+const tog=()=>v.paused?v.play():v.pause();pp.onclick=tog;
+const fx=$('.fx',p);let fxT,hold,held=false,lt0=0,lside='',down=null,one;const flash=(m,c)=>{fx.textContent=m;fx.className='fx show '+(c||'');clearTimeout(fxT);fxT=setTimeout(()=>{fx.className='fx'},700)};
+p.addEventListener('pointerdown',ev=>{if(ev.target.closest('.ctl,.skip,.ld button'))return;down=ev;held=false;clearTimeout(hold);hold=setTimeout(()=>{if(!v.paused){held=true;v.playbackRate=2;fx.textContent='2× speed';fx.className='fx show c'}},450)});
+p.addEventListener('pointerup',ev=>{clearTimeout(hold);if(!down)return;down=null;if(held){held=false;v.playbackRate=1;fx.className='fx';return}
+const r=p.getBoundingClientRect(),side=ev.clientX<r.left+r.width/2?'l':'r',now=Date.now();
+if(now-lt0<320&&side==lside){clearTimeout(one);lt0=0;v.currentTime=Math.max(0,Math.min(v.duration||1e9,v.currentTime+(side=='l'?-10:10)));flash(side=='l'?'⏪ 10s':'10s ⏩',side)}else{lt0=now;lside=side;clearTimeout(one);one=setTimeout(tog,320)}});
+p.addEventListener('pointercancel',()=>{clearTimeout(hold);if(held){v.playbackRate=1;held=false;fx.className='fx'}down=null});
+p.oncontextmenu=e=>e.preventDefault();
 v.onplay=v.onpause=()=>{pp.textContent=v.paused?'▶':'❚❚';wake()};
 v.ontimeupdate=()=>{fill.style.width=(v.currentTime/v.duration*100||0)+'%';$('.tm',p).textContent=f(v.currentTime)+' / '+f(v.duration||0);if(x.skip)sk.style.display=v.currentTime>=x.skip[0]&&v.currentTime<x.skip[1]?'block':'none'};
 sk.onclick=()=>{v.currentTime=x.skip[1]};
@@ -211,8 +258,8 @@ const tick=()=>{const is24=LS('dcClock24')=='1',d=new Date();ck.textContent=is24
 ck.onclick=()=>{LS('dcClock24',LS('dcClock24')=='1'?'0':'1');tick()};tick();clearInterval(window._ck);window._ck=setInterval(tick,10000);wake();const ap=()=>{const q=v.play();if(q&&q.catch)q.catch(()=>{})};ap();v.addEventListener('canplay',()=>{if(v.paused&&v.currentTime==0)ap()},{once:true})}
 // MUSIC
 let cur=null,rep=false,lines=[];
-function music(){app.innerHTML=`<h1>Music</h1><div id="np" class="card" style="cursor:default"><img id="big" src="${cur!=null?SONGS[cur].c:SONGS[0].c}" alt=""><b id="nt">Pick a song</b><div id="sb"><i></i></div><video id="mv" playsinline></video><div id="lyr"></div><div class="row"><button class="btn" id="pb">▶</button><button class="btn g" id="rp">Repeat: ${rep?'On':'Off'}</button><span id="ex"></span></div></div>`+SONGS.map((s,i)=>`<div class="card song" onclick="song(${i})"><img src="${s.c}" id="cv${i}" alt=""><div><b>${s.t}</b><br><small>${s.s}</small></div></div>`).join('');
-const m=$('#mv');m.loop=rep;$('#rp').onclick=()=>{rep=!rep;m.loop=rep;$('#rp').textContent='Repeat: '+(rep?'On':'Off')};
+function music(){app.innerHTML=`<h1>Music</h1><div id="np" class="card" style="cursor:default"><img id="big" src="${cur!=null?SONGS[cur].c:SONGS[0].c}" alt=""><b id="nt">Pick a song</b><div id="sb"><i></i></div><video id="mv" playsinline></video><div id="lyr"></div><div class="row"><button class="btn" id="pb">▶</button><button class="btn g ib${rep?' on':''}" id="rp" title="Repeat"><img src="${IC}Repeat_Icon_Ui.png" alt="Repeat"></button><span id="ex"></span></div></div>`+SONGS.map((s,i)=>`<div class="card song" onclick="song(${i})"><img src="${s.c}" id="cv${i}" alt=""><div><b>${s.t}</b><br><small>${s.s}</small></div></div>`).join('');
+const m=$('#mv');m.loop=rep;$('#rp').onclick=()=>{rep=!rep;m.loop=rep;$('#rp').classList.toggle('on',rep)};
 $('#pb').onclick=()=>m.paused?m.play():m.pause();$('#sb').onclick=ev=>{const r=ev.currentTarget.getBoundingClientRect();m.currentTime=(ev.clientX-r.left)/r.width*m.duration};m.onplay=m.onpause=()=>$('#pb').textContent=m.paused?'▶':'❚❚';
 m.ontimeupdate=()=>{$('#sb i').style.width=(m.currentTime/m.duration*100||0)+'%';let k=-1;lines.forEach((l,i)=>{if(m.currentTime>=l[0])k=i});[...$('#lyr').children].forEach((d,i)=>{d.className=i==k?'cur':'';if(i==k)d.scrollIntoView({block:'center',behavior:'smooth'})})};
 if(cur!=null){song(cur,true)}}
